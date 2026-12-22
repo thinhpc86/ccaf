@@ -12,22 +12,221 @@ C:"Thêm bản tóm tắt các quyết định đã chốt vào phần kiến th
 D:"Dán toàn bộ bản ghi cuộc hội thoại sang một cuộc hội thoại mới và tiếp tục rà soát ở đó."
 },
 analysis:{
-A:"Sai — Xóa memory không lưu lại các quyết định tuần đầu và cũng không giải quyết việc cuộc hội thoại hiện tại đã quá dài.",
-B:"Sai — Chỉ nhắc lại trong thread đã vượt 200 tin nhắn là giải pháp tạm thời, dễ tiếp tục bị loãng ngữ cảnh ở các lượt sau.",
-C:"Chính xác — Lưu bản tóm tắt quyết định vào Project knowledge giúp mọi phiên làm việc sau đều truy cập ổn định, còn mở chat mới giúp thoát khỏi tình trạng nhiễu/quá tải ngữ cảnh của thread cũ.",
-D:"Sai — Mang toàn bộ lịch sử dài sang chat mới giữ nguyên phần nhiễu và các mâu thuẫn cũ thay vì chắt lọc quyết định đã chốt."
+C:"Chính xác — Lưu bản tóm tắt quyết định vào Project knowledge giúp mọi phiên làm việc sau đều truy cập ổn định, còn mở chat mới giúp thoát khỏi tình trạng nhiễu/quá tải ngữ cảnh của thread cũ."
 }
 }};
+const WRONG_ANALYSIS={
+1:{
+A:"Tách cấu trúc báo cáo vào từng Project buộc nhóm cập nhật nhiều nơi; Skill theo từng khách hàng cũng không phải nơi phù hợp để quản lý mẫu chung.",
+B:"Gộp thuật ngữ mọi khách hàng vào một Skill khiến thông tin riêng không còn được cô lập theo engagement, đồng thời thay đổi thuật ngữ khó quản lý độc lập.",
+D:"Đặt cả mẫu chung trong từng Project tạo nhiều bản sao phải sửa; cách này không đáp ứng yêu cầu chỉ thay đổi cấu trúc ở một nơi."
+},
+2:{
+A:"Duyệt pháp lý sau khi đã soạn chỉ phát hiện lỗi ở khâu cuối, không cung cấp giới hạn cụ thể để bản nháp đầu tiên tránh các cam kết không được bảo đảm.",
+B:"Một bản nháp bị từ chối không xác định đầy đủ các loại tuyên bố bị cấm hay dữ kiện được phép dùng; Claude vẫn có thể tạo biến thể của cùng tuyên bố sai.",
+D:"Yêu cầu chung chung phải tuân thủ pháp lý không nói rõ nội dung nào bị cấm hoặc dữ kiện nào đã được phê duyệt, nên thiếu ràng buộc thiết thực cho trường hợp này."
+},
+3:{
+A:"Đưa chi tiết đơn hàng vào phản hồi công khai làm lộ dữ liệu khách hàng; tự động đăng không có người duyệt còn có thể phát tán nội dung sai hoặc không phù hợp.",
+B:"Hướng dẫn trả lời không thay thế bảo vệ thông tin cá nhân hay bước kiểm tra của con người; phương án này vẫn đăng công khai dữ liệu đơn hàng và bỏ duyệt.",
+C:"Chuyển toàn bộ sang quy trình thủ công bỏ lỡ lợi ích dùng Claude để soạn nhanh; có thể xử lý tốc độ mà vẫn giữ riêng tư và yêu cầu duyệt trước khi đăng."
+},
+4:{
+B:"Skill chỉ phù hợp nếu cần một quy trình/tác vụ có thể tái sử dụng; yêu cầu bắt buộc cho mọi email trong Project nên nằm ở Project instructions để áp dụng nhất quán cho cả nhóm.",
+C:"Cài đặt cá nhân chỉ tác động đến từng người, nên việc yêu cầu từng đồng đội tự cấu hình vẫn phân tán, dễ thiếu và không bảo đảm áp dụng chung.",
+D:"Dán nhắc nhở vào từng prompt phụ thuộc vào thao tác của người viết; rất dễ bị quên và không tạo quy tắc mặc định cho mọi email."
+},
+5:{
+A:"Đính kèm bảng tính không xử lý mâu thuẫn giữa tỷ lệ và các tổng số; người đọc vẫn nhận được một bản tóm tắt có số liệu không nhất quán.",
+B:"Lấy tỷ lệ ở đoạn mở đầu làm chuẩn giả định rằng con số đó đúng; nó có thể chính là số Claude tính sai, nên sẽ làm sai lệch các tổng số khác.",
+D:"Các tổng trong bản tóm tắt cũng do Claude tạo và đang mâu thuẫn với tỷ lệ; dùng chúng để tính lại không kiểm chứng được dữ liệu gốc."
+},
+6:{
+A:"Một prompt mẫu ngắn không đại diện cho báo cáo dựa trên cả quý dữ liệu; kết quả không đủ cơ sở để biết mô hình nào hữu ích cho công việc thực tế.",
+B:"Độ dài câu trả lời không đo được chất lượng phân tích hay giá trị cho quyết định ngân sách; chọn theo độ dài có thể ưu tiên nội dung dài nhưng kém hữu ích.",
+D:"Nhiều chi tiết hỗ trợ hơn không đồng nghĩa phân tích tốt hơn; cần so sánh chất lượng kết luận và mức hữu ích trên chính tác vụ báo cáo đầy đủ."
+},
+7:{
+A:"Bỏ tên và thành phố không biến lời chứng thực bịa đặt thành trải nghiệm khách hàng thật; nội dung vẫn gây hiểu lầm về phản hồi thực tế.",
+C:"Duyệt thương hiệu và pháp lý không thể xác thực trải nghiệm chưa từng xảy ra; duyệt sau đó không làm cho lời chứng thực giả trở nên trung thực.",
+D:"Gắn nhãn 'minh họa' ở chân trang vẫn không phù hợp với mục đích trình bày như lời chứng thực trên trang chiến dịch; cần thu thập trích dẫn thật có sự đồng ý."
+},
+8:{
+A:"Ghi chú rằng chưa có nguồn không xác minh được con số; vì đây là luận cứ chính trong bài thuyết trình cho nhà bán lẻ, vẫn có nguy cơ truyền đạt thông tin sai.",
+B:"Hai lần Claude đưa ra cùng con số không tạo thành nguồn độc lập; các lần chạy có thể lặp lại cùng giả định hoặc sai sót.",
+C:"Đổi số chính xác thành khoảng ước lượng chỉ làm con số kém cụ thể, không cung cấp bằng chứng hay nguồn kiểm chứng cho tuyên bố."
+},
+9:{
+B:"Chờ lãnh đạo chất vấn mới kiểm tra là quá muộn: họ có thể dựa vào nghiên cứu để quyết định hủy dòng sản phẩm khó đảo ngược.",
+C:"Đọc lại câu chữ chỉ kiểm tra cách trình bày, không xác minh các dữ kiện nghiên cứu đứng sau khuyến nghị.",
+D:"Rà soát sơ bộ không thay thế đối chiếu các luận điểm quan trọng với nguồn; rủi ro của quyết định tốn kém đòi hỏi xác minh trước khi gửi."
+},
+10:{
+A:"Kiểm tra các slide còn lại sau cuộc họp nghĩa là nhà bán lẻ có thể nhận và dựa vào thông tin sai trước khi lỗi được phát hiện.",
+B:"Thay riêng slide bằng ngày từ tracker vẫn bỏ ngỏ khả năng các slide khác cũng có sai lệch như mốc thời gian vừa phát hiện.",
+C:"Tạo lại bằng cùng công cụ không bảo đảm lỗi không lặp lại; gửi ngay mà không rà soát không phát hiện được sai sót trên các slide khác."
+},
+11:{
+A:"Tạm dừng memory không xóa các tham chiếu sản phẩm đã ngừng khỏi kho lưu, nên nội dung cũ vẫn có thể tiếp tục ảnh hưởng khi memory được bật lại.",
+C:"Xóa trước rồi dựng hồ sơ từ ghi chú tạo ra bản ghi gián tiếp, có thể thiếu hoặc sai khác so với trạng thái memory ban đầu.",
+D:"Reset toàn bộ memory có thể xóa cả thông tin còn hữu ích và không giữ được bản ghi chính xác trước thay đổi như yêu cầu."
+},
+12:{
+B:"Tự tóm tắt và chỉ dán vài dòng đầu làm mất dữ liệu gốc và có thể bỏ qua yêu cầu hoặc chỉ số quan trọng cần đưa vào kế hoạch.",
+C:"Soạn kế hoạch trước khi xem số liệu bán hàng khiến ưu tiên chưa dựa trên kết quả định lượng; thêm chỉ số sau có thể buộc phải làm lại phân tích.",
+D:"Chốt kế hoạch trước rồi mới chạy phân tích đảo ngược thứ tự cần thiết; dữ liệu có thể làm thay đổi ưu tiên nên phải được phân tích trước khi lập kế hoạch."
+},
+13:{
+A:"Cập nhật thủ công từng bảng không giải quyết hiệu quả việc giá và tồn kho đổi hàng ngày, đồng thời làm tăng nguy cơ nhập nhầm số liệu.",
+B:"Rà soát vào sáng hôm sau là sau khi bảng đã được gửi; lỗi giá hoặc tình trạng hàng có thể đến tay nhà bán lẻ trước khi được phát hiện.",
+D:"Gộp thành bản cập nhật hàng tuần khiến thông tin nhanh lỗi thời trong khi giá và khả năng cung ứng thay đổi mỗi ngày."
+},
+14:{
+A:"Giữ cả hai hướng dẫn khiến nội dung cũ vẫn hiện diện trong Project; một bản ghi thay đổi riêng không ngăn Claude trích nhầm mức ưu đãi năm trước.",
+C:"Xóa chat không loại bỏ hướng dẫn cũ đang nằm trong Project knowledge, nên Claude vẫn có thể dùng tỷ lệ lỗi khi soạn thư mới.",
+D:"Yêu cầu đối chiếu từng bản nháp là biện pháp kiểm tra lặp lại, nhưng tài liệu cũ vẫn cạnh tranh với tài liệu hiện hành; nên loại bỏ nguồn lỗi thời và nhận diện rõ bản mới."
+},
+15:{
+A:"Xóa memory không ghi lại các quyết định tuần đầu vào một nguồn bền vững; hơn nữa, điều đó không khắc phục được suy giảm ngữ cảnh của cuộc chat đã quá dài.",
+B:"Nhắc lại quyết định trong cùng thread có thể giúp tức thời nhưng không bảo đảm chúng được giữ ổn định qua các lượt tiếp theo trong cuộc hội thoại đã quá tải.",
+D:"Dán toàn bộ transcript sang chat mới mang theo cả lịch sử dài, nhiễu và mâu thuẫn; cần chắt lọc quyết định đã thống nhất thay vì sao chép mọi thứ."
+},
+16:{
+B:"Chỉ dặn bỏ qua quy tắc cũ trong instructions nhưng vẫn giữ tài liệu cũ trong kho khiến các nguồn mâu thuẫn tiếp tục hiện diện và có thể bị trích dẫn.",
+C:"Đổi sang Opus không loại bỏ tài liệu đã nghỉ hưu hay xung đột giữa các chu kỳ; vấn đề nằm ở nguồn kiến thức của Project.",
+D:"Đánh dấu tài liệu cũ nhưng giữ chung kho với tài liệu hiện hành vẫn tạo cơ hội dùng nhầm; nên chuyển tài liệu lịch sử sang Project lưu trữ riêng."
+},
+17:{
+B:"Claude tự rà soát và nêu điều nó nghi ngờ không phải là cổng kiểm chứng độc lập; sai sót trong phân tích có thể vẫn lọt sang các bước sau.",
+C:"Đợi đến khi thư khách hàng hoàn tất mới kiểm tra thì lỗi đã lan qua cả bản tóm tắt và thư, khiến việc truy nguyên và sửa chữa khó hơn.",
+D:"Giữ mọi bước trong một chat không đảm bảo tính toán đúng; nếu không kiểm tra và duyệt ở từng giai đoạn, lỗi vẫn truyền sang đầu ra tiếp theo."
+},
+18:{
+A:"Tạo biểu đồ rồi vá các chỉnh sửa bằng tay làm quy trình khó tái lập và dễ để sót hoặc nhập nhầm các số liệu được cập nhật muộn.",
+B:"Chép số liệu từ Claude để tự vẽ biểu đồ thêm một bước chuyển thủ công, tăng rủi ro sai số; vá chỉnh sửa bằng tay cũng không đáng tin cậy.",
+D:"Claude liệt kê số để bạn tự vẽ vừa tăng nguy cơ chép nhầm vừa không tạo biểu đồ trực tiếp từ CSV mới nhất."
+},
+19:{
+B:"Ghi đè hướng dẫn Project cho một báo cáo cá biệt có thể làm thay đổi cách các báo cáo khác được soạn, dù nhu cầu này chỉ thuộc về nhà tài trợ mới.",
+C:"Rời Project làm mất bối cảnh và tài liệu dùng chung vốn hữu ích; chỉ cần nêu bố cục riêng trong prompt hiện tại, không cần bỏ Project.",
+D:"Thêm bố cục của một nhà tài trợ vào kiến thức dùng chung khiến yêu cầu riêng có thể ảnh hưởng các báo cáo khác, trong khi lời nhắc một dòng vẫn không chỉ dẫn áp dụng nó."
+},
+20:{
+A:"Viết toàn bộ đề cương trước khi xác minh bối cảnh tài trợ có thể khiến cấu trúc dựa trên giả định; kiểm tra nghiên cứu ở cuối là quá muộn để định hình hồ sơ.",
+B:"Bắt đầu thiết kế dự án trước khi nghiên cứu nguồn tài trợ khiến luận cứ không dựa trên bối cảnh đã xác minh; trình tự này cũng trì hoãn việc xây dựng khung theo ưu tiên nhà tài trợ.",
+D:"Gộp mọi phần vào một yêu cầu bỏ qua các giai đoạn nghiên cứu, lập dàn ý và kiểm tra; khó bảo đảm từng phần nhất quán với bằng chứng và ưu tiên của quỹ."
+},
+21:{
+A:"Chỉ tải số liệu năm trước không thể tính mức tăng nếu thiếu số lượt khách năm nay; nó cũng không kiểm chứng được tỷ lệ 23% đã nêu.",
+B:"Tính lại cùng một tỷ lệ bằng mã không giúp ích nếu dữ liệu lượt khách năm nay chưa từng được cung cấp; kết quả vẫn không có căn cứ đầu vào.",
+D:"Gắn nhãn 'ước tính nội bộ' không khắc phục việc con số không có dữ liệu hỗ trợ; báo cáo tác động không nên giữ lại một mức tăng chưa được xác minh."
+},
+22:{
+A:"Kiểm tra các chi tiết có nhất quán với nhau chỉ phát hiện mâu thuẫn nội bộ; chúng vẫn có thể cùng sai so với nghiên cứu, dữ liệu và hồ sơ gốc.",
+C:"Tìm câu chữ nghe thiếu chắc chắn không ưu tiên được các con số, trích dẫn và nguồn cụ thể mà nhà tài trợ sẽ kiểm tra.",
+D:"Tập trung kiểm tra phần mục tiêu chung bỏ sót các chi tiết có rủi ro cao như năm xuất bản, tỷ lệ phục hồi và câu trích dẫn."
+},
+23:{
+A:"Chuyển sang chat mới bằng bản tóm tắt có thể làm rơi nguồn gốc của từng kết luận và cách tính từng con số, trái với yêu cầu truy nguyên.",
+B:"Tự chọn vài phát hiện rồi đưa toàn bộ đầu ra vào phụ lục không đảm bảo từng nhận định trong báo cáo gắn với nguồn cụ thể và từng số gắn với dữ liệu.",
+C:"Tự viết từ danh sách phát hiện không đảm bảo trích dẫn đầy đủ hoặc số liệu có thể truy ngược; yêu cầu là các dấu vết đó phải nằm trong báo cáo."
+},
+24:{
+A:"Một người khác đọc xem có hợp lý không vẫn chỉ là ý kiến, không kiểm chứng được mức tăng quyên góp bằng hồ sơ thực tế.",
+B:"Để nguyên mục đã đánh dấu dù chưa đối chiếu hồ sơ sẽ biến cảm nhận cá nhân thành kết quả kiểm tra; các mục khác không xác nhận tuyên bố này.",
+C:"Ưu tiên những phần có vẻ đáng ngờ khiến một tuyên bố quan trọng vẫn được coi là đã kiểm tra chỉ vì phù hợp với trực giác."
+},
+25:{
+A:"Chờ điểm hài lòng giảm mới phản ứng là cách hậu kiểm; hiện tại người quản lý đang duyệt khi chưa đọc, nên lỗi có thể đã được gửi mà không được phát hiện.",
+C:"Siết prompt có thể cải thiện bản nháp nhưng không thay thế trách nhiệm đọc và phê duyệt từng phản hồi của người quản lý.",
+D:"Loại bỏ hoàn toàn Claude là biện pháp quá mức; vấn đề được nêu là ký duyệt mà không đọc, cần khôi phục kiểm tra của con người và kiểm toán mẫu đã gửi."
+},
+26:{
+A:"Chuyển nguyên bản nháp cho quản lý kèm cảnh báo vẫn để lời hứa ba ngày miễn phí trong nội dung; quy trình duyệt không thay thế việc sửa sai mức bồi thường trước đó.",
+B:"Tự viết lại toàn bộ là không cần thiết khi có thể sửa đúng phần đề nghị vượt chính sách; vẫn phải đối chiếu giới hạn một ngày trước khi trình duyệt.",
+D:"Các phản hồi cũ không phải căn cứ chính sách có thẩm quyền và có thể cũng chứa đề nghị không phù hợp; cần dùng quy trình hiện hành quy định tối đa một ngày."
+},
+27:{
+A:"Tải lại cùng bảng không đổi các tiêu đề Field1–Field9 đang gây mơ hồ; lỗi phân loại nhiều khả năng sẽ tái diễn.",
+B:"Giải thích định nghĩa 'thiếu xe' không giúp xác định mỗi cột Field tương ứng chi nhánh nào; thiếu nhãn nguồn vẫn là nguyên nhân.",
+D:"Yêu cầu Claude tự suy đoán chi nhánh từ các nhãn vô nghĩa không cung cấp thông tin cần thiết và có thể làm kết quả sai thêm."
+},
+28:{
+A:"Phân tích trong chat thông thường không cấp quyền xem hoặc kết hợp các hợp đồng mật; nơi thực hiện không làm mất nghĩa vụ bảo mật giữa hai nhóm.",
+C:"Giá niêm yết công khai không đại diện cho điều khoản hợp đồng riêng của nhóm kia, nên ước tính không trả lời được liệu hai hợp đồng có giá khác nhau.",
+D:"Chỉ xem hợp đồng của nhóm mình không đủ để so sánh mức giá giữa hai chương trình; kết luận không thể được đưa ra nếu chưa được phép xem hợp đồng còn lại."
+},
+29:{
+A:"Thời gian một nhà cung cấp mới tham gia không cho biết phản hồi có tạo cam kết mới hay không; tiêu chí này có thể bỏ sót email chứa giá hoặc lịch giao hàng quan trọng.",
+B:"Email đến ngoài giờ không đồng nghĩa nội dung có rủi ro cao; lọc theo thời điểm gửi sẽ bỏ qua cam kết quan trọng trong giờ làm việc.",
+C:"Nhắc đến lịch trình, ngân sách hoặc chuyến hàng chưa chắc đã thay đổi nghĩa vụ của công ty; cần ưu tiên thư thực sự cam kết ngày, giá hoặc phạm vi mới."
+},
+30:{
+B:"Google Drive chỉ giúp truy cập tệp, không cung cấp lịch họp hiện tại hay gửi email chấp nhận thời gian mới; thiếu hai nguồn kết nối cần cho quy trình.",
+C:"Bản sao lịch tải mỗi tháng nhanh lỗi thời và không phản ánh cập nhật trong tuần; quy trình cần đọc lịch dùng chung hiện tại.",
+D:"Các chat tiến độ cũ không phải nguồn chuẩn cho lịch tuần này và phản hồi của nhà cung cấp; dùng chúng dễ bỏ lỡ thay đổi mới nhất."
+},
+31:{
+A:"Chỉ đổi giọng văn nhưng giữ số ngân sách chưa công bố vẫn tiết lộ thông tin mật cho nhà cung cấp.",
+B:"Chép nguyên phần nội bộ chuyển nguyên cả số liệu chưa phát hành ra bên ngoài; thông tin cần được biên soạn lại cho người nhận.",
+C:"Gửi toàn bộ memo vẫn làm lộ số ngân sách chưa công bố; thêm lời nhắc bảo mật không thể thu hồi thông tin sau khi đã chia sẻ."
+},
+32:{
+B:"Tải và sao chép tệp hàng tuần tạo bản sao ngoài thư mục kiểm soát, có nguy cơ lỗi thời; nó không giải quyết quyền truy cập thiếu của người chạy workflow.",
+C:"Dùng thông tin đăng nhập của bạn để thay quyền của trợ lý là chia sẻ thông tin xác thực và không đảm bảo truy cập được cấp đúng danh tính.",
+D:"Có quyền vào Project chỉ cho phép dùng tài liệu và hướng dẫn trong Project, không tự cấp quyền Google Drive đối với thư mục bị hạn chế."
+},
+33:{
+A:"Tài liệu mẫu có thể minh họa giọng văn nhưng không đảm bảo mọi chat sẽ tuân theo quy tắc như một chỉ thị bắt buộc; yêu cầu cần đặt trong instructions.",
+C:"Dựa vào chat cũ để lấy lại hướng dẫn không đảm bảo mỗi chat mới tự truy cập hoặc làm theo, đồng thời duy trì quy trình thủ công lặp lại.",
+D:"Nhắc lại mỗi lần phụ thuộc vào từng người và dễ bị bỏ quên; quy tắc phải áp dụng cho mọi chat của Project nên cần đặt ở cấp Project."
+},
+34:{
+A:"Dán lại toàn bộ kế hoạch sau mỗi lần sửa làm lịch sử chat dài và khó đối chiếu phiên bản, đúng vấn đề người hướng dẫn muốn tránh.",
+B:"Tạo lại tài liệu Word cho từng phiên bản làm phát sinh nhiều tệp rời, không duy trì một bản làm việc liên tục để theo dõi các lần sửa.",
+C:"Thay tệp trong Project knowledge không phải cách thuận tiện để cộng tác xem các lần thay đổi; nó cũng không cung cấp bản Artifact đang được cập nhật liên tục."
+},
+35:{
+B:"Tệp knowledge cung cấp tài liệu tham khảo nhưng không đảm bảo quy tắc dùng tên được áp dụng như chỉ thị trong mọi câu trả lời.",
+C:"Memory có thể tắt trong các chat xử lý nội dung mật, nên lưu tên trong một chat không bảo đảm chúng hiện diện ở mọi phiên.",
+D:"Project memory không đảm bảo lan truyền sang mọi chat, đặc biệt khi đồng nghiệp tắt memory; quy tắc chung phải nằm trong Project instructions."
+},
+36:{
+A:"Lặp lại yêu cầu 'khó hơn' vẫn mơ hồ về kỹ năng cần đánh giá; Claude có thể tiếp tục tạo câu hỏi định nghĩa với câu chữ phức tạp hơn.",
+B:"Thêm nội dung của module sau làm bài kiểm tra lệch phạm vi kiến thức đã dạy, chứ không biến câu hỏi trong module này thành câu vận dụng.",
+D:"Tăng số lượng câu hỏi chỉ nhân rộng cùng kiểu hỏi định nghĩa, không khắc phục vấn đề đề bài chưa kiểm tra khả năng áp dụng."
+},
+37:{
+B:"Gán vai trò chuyên gia không cung cấp dữ kiện còn thiếu về người học, thời lượng tám tuần hay kết quả cần đạt; đầu ra vẫn có thể chung chung.",
+C:"Tiêu đề sinh động và tóm tắt đơn vị cải thiện cách trình bày nhưng không giúp Claude thiết kế nội dung phù hợp với học viên mới lên giám sát và mục tiêu khóa học.",
+D:"Chốt số đơn vị, bài đọc và bài kiểm tra trước khi xác định người học và kết quả đầu ra có thể tạo cấu trúc tùy tiện, không giải quyết yêu cầu thiết kế khóa học."
+},
+38:{
+A:"Khẳng định Claude đáng tin cậy sau khi áp dụng Skill phóng đại năng lực và bỏ qua việc nội dung bên ngoài vẫn cần được con người kiểm tra.",
+B:"Giữ lệnh cấm tuyệt đối và chỉ dẫn chứng lỗi cũ không phân biệt loại tác vụ Claude có thể hỗ trợ với các bước kiểm soát cần thiết.",
+C:"Để từng nhóm tự đặt quy tắc tạo cách áp dụng không nhất quán trên toàn công ty và không nêu rõ nhiệm vụ nào được hỗ trợ hay bước kiểm tra nào bắt buộc."
+},
+39:{
+B:"Prompt ngắn không nêu người nói, đối tượng, độ dài hay định dạng; với chỉ còn 10 phút, dựa vào nhiều lượt sửa tiếp theo cũng không thực tế.",
+C:"Tìm kiếm thông tin đối tác mất thời gian và có thể đưa nội dung ngoài thông báo vào bài nói; yêu cầu là soạn nhanh dựa trên thông báo hiện có.",
+D:"Đính kèm thông báo và Skill giọng thương hiệu vẫn không bổ sung người nghe, vai trò diễn giả, thời lượng hay định dạng còn thiếu trong prompt."
+},
+40:{
+A:"Bỏ dòng công bố không tuân thủ chính sách minh bạch; duyệt pháp lý cũng không thay thế việc thông báo rằng AI đã tham gia.",
+C:"Dùng nhãn công bố thay cho kiểm tra sự thật đánh đồng minh bạch về quy trình với độ chính xác của nội dung; thông tin bên ngoài vẫn phải được xác minh.",
+D:"Chỉ kiểm tra bản Claude tự viết bỏ qua các bản đã qua chỉnh sửa nhưng vẫn có đóng góp từ AI; tiêu chí là tuyên bố bên ngoài, không phải ai soạn phần lớn."
+}
+};
 function detailedAnswer(q,v){
 let d=DETAILED[q.number];
 let context=d?.context||SV[SG(q.number)];
 let question=d?.question||v[0];
 let optionTexts=d?.options?Object.entries(d.options):v[1].map((text,j)=>[Object.keys(q.options)[j],text]);
 let analysis=optionTexts.map(([key,text])=>{
-let detail=d?.analysis?.[key];
-if(!detail) detail=key===q.answer
-?`Chính xác — ${v[2]}`
-:`Sai — Lựa chọn này không đáp ứng yêu cầu chính của tình huống. Cần ưu tiên phương án phù hợp nhất với nguyên tắc đã nêu trong câu hỏi: ${v[2]}`;
+let detail=key===q.answer
+?(d?.analysis?.[key]||`Chính xác — ${v[2]}`)
+:(WRONG_ANALYSIS[q.number]?.[key]||d?.analysis?.[key]);
+if(!detail) throw new Error(`Missing incorrect-answer analysis for question ${q.number}, option ${key}`);
 return `<div class="analysis-option ${key===q.answer?'correct':'wrong'}"><b>${esc(key)}. ${esc(text)} ${key===q.answer?'(Chính xác)':'(Sai)'}</b><br>${esc(detail)}</div>`;
 }).join('');
 return {context,question,optionTexts,analysis};
